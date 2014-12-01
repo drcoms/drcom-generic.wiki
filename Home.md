@@ -1,1 +1,1 @@
-Welcome to the generic wiki!
+(所有已通过学校列表)<https://github.com/drcoms/generic/wiki/可用学校列表>

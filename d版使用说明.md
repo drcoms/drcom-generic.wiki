@@ -1,0 +1,28 @@
+*Windows* 用户请使用支持 **Unix换行符** 的文件编辑器，如 *Editplus, notepad2, notepad++* 编辑文件
+
+0. 请先确认您的版本为 5.2.0(D) 版，并且 PC 和路由器上都正确安装了 *Python2* 
+
+1. 使用 `wireshark` 在官方客户端登录前开始截包，做一次完整的截包动作然后登出，保存为 `wireshark截包文件`, 比如 `dr.pcapng` (扩展名为pcapng)
+2. 下载 [d版配置生成器](https://raw.githubusercontent.com/drcoms/generic/master/drcom_d_config.py), 将其与第一步的截包文件放到同一个目录下，并且将 `filename = 'dr.pcapng'` 中的 `dr.pcapng` 改为第一步保存的文件名。
+3. 进入命令提示符(或shell)进入 `drcom_d_config.py` 所在目录，输入 `python drcom_d_config.py > config.txt` ，打开 `config.txt` 根据提示，将类似
+```python
+server = '172.17.254.6'
+username='hahahahaha'
+password=''
+CONTROLCHECKSTATUS = '\x20'
+ADAPTERNUM = '\x04'
+host_ip = '\x0a\x68\x82\x03'
+IPDOG = '\x01'
+host_name = 'DRCOMFUCKER'
+PRIMARY_DNS = '\xd3\x53\x30\x21'
+dhcp_server = '\xd3\x53\x37\x2a'
+AUTH_VERSION = '\x0f\x00'
+mac = 0x28d244090e15
+host_os = 'WINDIAOS'
+KEEP_ALIVE_VERSION = '\x0f\x27'
+```
+的段落拷贝到`/etc/drcom.conf`中(**如果这是放到放进路由器里的客户端**); 
+或者覆盖 [latest-wired.py](https://raw.githubusercontent.com/drcoms/generic/master/latest-wired.py) 中从 `# CONFIG` 到 `# CONFIG_END` 中间的部分(**如果是用作在PC上测试**)。
+4. PC上测试： 运行 `latest-wired.py` 看效果
+5. 如果PC上运行成功，则将 `latest-wired.py` 放到路由器的 `/usr/bin/` 里,并且改名为 `drcom`, 并且给予执行权限 (`chmod +x /usr/bin/drcom`), 注意：这一步需要按上上步的方法正确配置 `/etc/drcom.conf`
+6. 编辑路由器上 `/etc/rc.local` , 在 `exit 0` 前加入一行 `drcom &`

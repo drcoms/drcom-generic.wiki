@@ -13,4 +13,4 @@ keep_alive2_flag = '\xd8'
 的输出覆盖 [latest-pppoe.py](https://raw.githubusercontent.com/drcoms/generic/master/latest-pppoe.py) 中相应部分
 * PC上测试： 使用系统自带拨号软件拨号后，运行 `latest-pppoe.py` 看是否能上网，不能请在该项目中发 issue, 附上相应的截获的包
 * 如果PC上运行成功，则将 `latest-pppoe.py` 放到路由器的 `/usr/bin/` 里,并且改名为 `drcom`, 并且给予执行权限 (`chmod +x /usr/bin/drcom`)
-* 路由器正确配置 pppoe 拨号后，可以运行 drcom 试试能否上网，可以的话可以采用(https://raw.githubusercontent.com/drcoms/generic/master/pppoe.sh)，修改放入 `/usr/bin/pppoe.sh` ，并且给予执行权限 (`chmod +x /usr/bin/pppoe.sh`) 然后在 `/etc/rc.local` 的 `exit 0` 前加一行 `pppoe.sh`.
+* 路由器正确配置 pppoe 拨号后，可以运行 drcom 试试能否上网，可以的话可以采用<https://raw.githubusercontent.com/drcoms/generic/master/pppoe.sh>，修改放入 `/usr/bin/pppoe.sh` ，并且给予执行权限 (`chmod +x /usr/bin/pppoe.sh`) 然后在 `/etc/rc.local` 的 `exit 0` 前加一行 `pppoe.sh`.

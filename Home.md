@@ -1,1 +1,1 @@
-[所有已通过学校列表](https://github.com/drcoms/generic/wiki/可用学校列表)
+请看右边的导航

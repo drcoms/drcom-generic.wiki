@@ -4,6 +4,7 @@
 
 * 使用 `wireshark` 在官方客户端登录前开始截包，做一次完整的截包动作然后登出，保存为 `wireshark截包文件`, 比如 `dr.pcapng` (扩展名为pcapng)
 * 下载 [d版配置生成器](https://raw.githubusercontent.com/drcoms/generic/master/drcom_d_config.py), 将其与第一步的截包文件放到同一个目录下，并且将 `filename = 'dr.pcapng'` 中的 `dr.pcapng` 改为第一步保存的文件名。
+* UPDATED: 如果这两步出错，有可能不需要**d版心跳** 可以直接使用 8021x 的登录脚本
 * 进入命令提示符(或shell)进入 `drcom_d_config.py` 所在目录，输入 `python drcom_d_config.py > config.txt` ，打开 `config.txt` 根据提示，将类似
 ```python
 server = '172.17.254.6'

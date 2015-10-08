@@ -1,4 +1,4 @@
-## 吉林大学_Drcom_客户端：https://github.com/drcoms/jlu-drcom-client
+### 吉林大学_Drcom_客户端：https://github.com/drcoms/jlu-drcom-client
 
 * 本教程以[吉林大学_Drcom_客户端Openwrt版](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT)为例。
 
@@ -28,18 +28,18 @@ UNLIMITED_RETRY = True
 EXCEPTION = False
 DEBUG = True
 ```
-将其中`CONF = "/etc/drcom.conf"`中的路径改为`drcom.conf`的本地路径即可(eg.`d:/downloads/drcom.conf`)。
+将其中`CONF = "/etc/drcom.conf"`中的路径**改为`drcom.conf`的本地路径**即可(eg.`d:/downloads/drcom.conf`)。
 * 在**完全登出_Drcom_**(输入外网网址会跳转至http://login.jlu.edu.cn )的情况下运行脚本。有一定几率会被服务器拒绝
-(`[login] server return exception.retry`)，也有几率会出现密码错误
-(`[login] wrong password, retried`)，但一般一分钟内都会登录成功并提示
-`[keep-alive2] keep-alive2 loop was in daemon`。之后便可访问外网。
+**(`[login] server return exception.retry`)**，也有几率会出现密码错误
+**(`[login] wrong password, retried`)**，但一般一分钟内都会登录成功并提示
+**`[keep-alive2] keep-alive2 loop was in daemon`**。之后便可访问外网。
 * 长时间被服务器拒绝请检查`drcom.conf`中的`user``password``mac`以及本地_ipv4_配置是否正确，本机`mac`地址是否与网络中心账户匹配。
 
 * PC端测试成功后，则将`wired.py`上传至路由器的`/usr/bin/`目录下,并且给予执行权限(`chmod+x/usr/bin/drcom`),之后将`drcom.conf`上传至路由器的`/etc`目录下，并按上文的方法正确配置`/etc/drcom.conf`。
 
 * 编辑路由器上`/etc/rc.local`, 在`exit 0`前加入一行`python /usr/bin/wired.py &`，之后重启路由器检查此进程是否运行。如果进程并未开机启动，也可采用`hotplug`的办法令脚本在网络接口建立后启动之后运行。参考[@Wsuika的issue中@jiangjianrui11的回答](https://github.com/drcoms/drcom-generic/issues/20)：
 
-    在`/etc/hotplug.d/iface/`目录下建立文件`99-drcom`后编辑文件：
+      在`/etc/hotplug.d/iface/`目录下建立文件`99-drcom`后编辑文件：
 
 ```
 /etc/hotplug.d/iface/99-drcom
@@ -50,4 +50,4 @@ fi
 fi
 ```
 
-如有其他疑惑，请发issue。
+* 如有其他疑惑，请发issue并尽可能详细地描述情况。

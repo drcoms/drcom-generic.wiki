@@ -1,10 +1,10 @@
 ### 吉林大学_Drcom_客户端：https://github.com/drcoms/jlu-drcom-client
 
-* 本教程以[吉林大学_Drcom_客户端Openwrt版](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT)为例。
+* 本教程以吉林大学_Drcom_客户端Openwrt版为例。
 
 * 请先确认您的_Drcom_版本为“_吉林大学校园网认证客户端_”，并且**PC 和路由器上都正确安装了 Python2.X**(这点非常重要)，在此不赘述**Python**的安装方法。
 
-* 下载[吉林大学_Drcom_客户端Openwrt版](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT)中的[wired.py](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT/wired.py)、[drcom.conf](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT/drcom.conf)以及[install.sh(可选)](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT/install.sh)。
+* 下载吉林大学_Drcom_客户端Openwrt版中的[wired.py](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT/wired.py)、[drcom.conf](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT/drcom.conf)以及[install.sh(可选)](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT/install.sh)。
 
 
 * 通常来讲，您不需要截包来配置吉林大学_Drcom_客户端。打开`drcom.conf`进行编辑：

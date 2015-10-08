@@ -35,7 +35,7 @@ DEBUG = True
 **`[keep-alive2] keep-alive2 loop was in daemon`**。之后便可访问外网。
 * 长时间被服务器拒绝请检查`drcom.conf`中的`user``password``mac`以及本地_ipv4_配置是否正确，本机`mac`地址是否与网络中心账户匹配。
 
-* PC端测试成功后，则将`wired.py`上传至路由器的`/usr/bin/`目录下,并且给予执行权限(`chmod+x/usr/bin/drcom`),之后将`drcom.conf`上传至路由器的`/etc`目录下，并按上文的方法正确配置`/etc/drcom.conf`。
+* PC端测试成功后，则将下载好的文件上传至路由器后运行`install.sh`完成自动安装，或将`wired.py`上传至路由器的`/usr/bin/`目录下,并且给予执行权限(`chmod+x/usr/bin/drcom`),之后将`drcom.conf`上传至路由器的`/etc`目录下。两种方法都需要您按上文的方法正确配置`/drcom.conf`。
 
 * 编辑路由器上`/etc/rc.local`, 在`exit 0`前加入一行`python /usr/bin/wired.py &`，之后重启路由器检查此进程是否运行。如果进程并未开机启动，也可采用`hotplug`的办法令脚本在网络接口建立后启动之后运行。参考[@Wsuika的issue中@jiangjianrui11的回答](https://github.com/drcoms/drcom-generic/issues/20)：
 

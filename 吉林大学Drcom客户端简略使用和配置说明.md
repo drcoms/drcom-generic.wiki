@@ -39,7 +39,7 @@ DEBUG = True
 
 * 编辑路由器上`/etc/rc.local`, 在`exit 0`前加入一行`python /usr/bin/wired.py &`，之后重启路由器检查此进程是否运行。如果进程并未开机启动，也可采用`hotplug`的办法令脚本在网络接口建立后启动之后运行。参考[@Wsuika的issue中@jiangjianrui11的回答](https://github.com/drcoms/drcom-generic/issues/20)：
 
-          _在`/etc/hotplug.d/iface/`目录下建立文件`99-drcom`后编辑文件：_
+  在`/etc/hotplug.d/iface/`目录下建立文件`99-drcom`后编辑文件：
 
 ```
 /etc/hotplug.d/iface/99-drcom

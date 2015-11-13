@@ -26,4 +26,14 @@ KEEP_ALIVE_VERSION = '\xd4\x02'
 * **如果是用作在PC上测试**，覆盖 [latest-wired.py](https://raw.githubusercontent.com/drcoms/generic/master/latest-wired.py) 中从 `# CONFIG` 到 `# CONFIG_END` 中间的部分，然后修改 IS_TEST = **False** 为 IS_TEST = **True**， **注意自行修改 password 的值**。
 * PC上测试： 运行 `latest-wired.py` 看是否能上网，不能请在该项目中发 issue, 附上相应的截获的包。
 * 如果PC上运行成功，则将 `latest-wired.py` 放到路由器的 `/usr/bin/` 里,并且改名为 `drcom`, 并且给予执行权限 (`chmod +x /usr/bin/drcom`), 注意：这一步需要按上上步的方法正确配置 `/etc/drcom.conf`。
-* 编辑路由器上 `/etc/rc.local` , 在 `exit 0` 前加入一行 `drcom &`。
+* 编辑路由器上 `/etc/rc.local` , 在 `exit 0` 前加入一行 `drcom &`。若无法成功自启，请尝试在前面添加一行sleep 10，或者尝试如 [issue #20](https://github.com/drcoms/drcom-generic/issues/20 "") 上所述添加hotplug，在 /etc/hotplug.d/iface/ 添加一个名为 99-drcom 文件并且附加执行权限。
+```bash
+#!/bin/sh
+# /etc/hotplug.d/iface/99-drcom
+
+if [ "$ACTION" = ifup ]; then 
+    if [ "${INTERFACE}" = "wan" ]; then
+        sleep 10 && python /usr/bin/drcom
+    fi
+fi
+```

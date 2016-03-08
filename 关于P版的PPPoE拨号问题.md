@@ -16,3 +16,8 @@ cp /lib/netifd/proto/ppp.sh /lib/netifd/proto/ppp.sh_bak
 sed -i '/proto_run_command/i username=`echo -e "$username"`' /lib/netifd/proto/ppp.sh
 sed -i '/proto_run_command/i password=`echo -e "$password"`' /lib/netifd/proto/ppp.sh
 ```
+或者通过wget来下载脚本
+
+```bash
+sh -c "$(wget --no-check-certificate https://raw.githubusercontent.com/drcoms/drcom-generic/master/custom/ppp_esc.sh  -O -)"
+```

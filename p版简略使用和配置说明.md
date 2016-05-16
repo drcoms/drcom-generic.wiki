@@ -19,3 +19,16 @@ keep_alive2_flag = '\xd8'
 sleep 15
 pppoe.sh
 ```
+* 若无法自启的，可以尝试添加hotplug，在 /etc/hotplug.d/iface/ 添加一个名为 99-drcom 文件并且附加执行权限。如 [#20](https://github.com/drcoms/drcom-generic/issues/20)。
+
+pppoe-wan修改换成你实际上的接口名字，一般为pppoe-wan。
+```bash
+#!/bin/sh
+# /etc/hotplug.d/iface/99-drcom
+
+if [ "$ACTION" = ifup ]; then 
+    if [ "${INTERFACE}" = "pppoe-wan" ]; then
+        sleep 10 && python /usr/bin/drcom
+    fi
+fi
+```

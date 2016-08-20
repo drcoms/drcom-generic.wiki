@@ -4,7 +4,7 @@
 
 * 请先确认您的_Drcom_版本为“_吉林大学校园网认证客户端_”，并且**PC 和路由器上都正确安装了 Python2.X**(这点非常重要)，在此不赘述**Python**的安装方法。
 
-* 下载吉林大学_Drcom_客户端Openwrt版中的[wired.py](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT/wired.py)、[drcom.conf](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT/drcom.conf)以及[install.sh(可选)](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT/install.sh)。
+* 下载吉林大学_Drcom_客户端Openwrt版中的[python-mini_client.py](https://github.com/drcoms/jlu-drcom-client/tree/master/python-mini_client.py)、[drcom.conf](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT/drcom.conf)以及[install.sh(可选)](https://github.com/drcoms/jlu-drcom-client/tree/master/for-OpenWRT/install.sh)。
 
 
 * 通常来讲，您不需要截包来配置吉林大学_Drcom_客户端。打开`drcom.conf`进行编辑：
@@ -19,7 +19,7 @@ mac = 0xdc0ea1218ad6 #网络中心上注册时IP对应的MAC
 
 * 其中最重要的就是`user``password``mac`这三项，**请务必保证正确**，不要出现语法错误(**`mac`请务必保留“`0x`”**)。
 
-* 建议您先在PC端测试脚本是否可用。吉林大学_Drcom_客户端的PC测试十分简单粗暴。在`wired.py`中找到如下段落：
+* 建议您先在PC端测试脚本是否可用。吉林大学_Drcom_客户端的PC测试十分简单粗暴。在`python-mini_client.py`中找到如下段落：
 ```python
 s.settimeout(3)
 SALT = ''
@@ -35,9 +35,9 @@ DEBUG = True
 **`[keep-alive2] keep-alive2 loop was in daemon`**。之后便可访问外网。
 * 长时间被服务器拒绝请检查`drcom.conf`中的`user``password``mac`以及本地_ipv4_配置是否正确，本机`mac`地址是否与网络中心账户匹配。
 
-* PC端测试成功后，则将下载好的文件上传至路由器后运行`install.sh`完成自动安装，或将`wired.py`上传至路由器的`/usr/bin/`目录下,并且给予执行权限(`chmod+x/usr/bin/drcom`),之后将`drcom.conf`上传至路由器的`/etc`目录下。两种方法都需要您按上文的方法正确配置`/drcom.conf`。
+* PC端测试成功后，则将下载好的文件上传至路由器后运行`install.sh`完成自动安装，或将`python-mini_client.py`上传至路由器的`/usr/bin/`目录下,并且给予执行权限(`chmod +x /usr/bin/drcom`),之后将`drcom.conf`上传至路由器的`/etc`目录下。两种方法都需要您按上文的方法正确配置`/drcom.conf`。
 
-* 编辑路由器上`/etc/rc.local`, 在`exit 0`前加入一行`python /usr/bin/wired.py &`，之后重启路由器检查此进程是否运行。如果进程并未开机启动，也可采用`hotplug`的办法令脚本在网络接口建立后启动之后运行。参考[@Wsuika的issue中@jiangjianrui11的回答](https://github.com/drcoms/drcom-generic/issues/20)：
+* 编辑路由器上`/etc/rc.local`, 在`exit 0`前加入一行`python /usr/bin/drcom &`，之后重启路由器检查此进程是否运行。如果进程并未开机启动，也可采用`hotplug`的办法令脚本在网络接口建立后启动之后运行。参考[@Wsuika的issue中@jiangjianrui11的回答](https://github.com/drcoms/drcom-generic/issues/20)：
 
   在`/etc/hotplug.d/iface/`目录下建立文件`99-drcom`后编辑文件：
 

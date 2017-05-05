@@ -9,6 +9,18 @@
 
 ## HighLight:
 ##### 如果你要在Windows下测试，尝试下我的拨号器 [```PPPoE-Dialer```](https://github.com/mchome/PPPoE-Dialer/releases/download/v1.2/pppoe-dialer.exe "")。
+##### 如果你要在linux下测试，可以安装rp-pppoe 通过pppoe-setup按照以下字段设置后pppoe-start启动
+     1.Enter your PPPoE user name
+       输入你的帐号，通常来说是不带\r\n的
+     2.Enter the Ethernet interface connected to DSL modem
+       输入你的网卡名称  可用ifconfig命令查看
+     3.Enter the demand value
+       默认no
+     4.Enter the DNS information here
+       输入server
+     5.Please enter your PPPoE password
+       输入密码
+     6.输入y保存
 ##### 如果你要在OpenWRT下测试，请尝试先执行下列脚本，然后才用luci配置账号密码登陆：
 ```bash
 #!/bin/sh

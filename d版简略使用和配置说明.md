@@ -23,7 +23,7 @@ KEEP_ALIVE_VERSION = '\xd4\x02'
 ```
 的段落拷贝到`/etc/drcom.conf`中(**如果这是放到放进路由器里的客户端**)。
 * 或者使用 [在线配置器](http://drcoms.github.io/drcom-generic) 生成配置(New)。
-* **如果是用作在PC上测试**，覆盖 [latest-wired.py](https://raw.githubusercontent.com/drcoms/generic/master/latest-wired.py) 中从 `# CONFIG` 到 `# CONFIG_END` 中间的部分，然后修改 IS_TEST = **False** 为 IS_TEST = **True**， **注意自行修改 password 的值**。
+* **如果是用作在PC上测试**，覆盖 [latest-wired.py](https://raw.githubusercontent.com/drcoms/generic/master/latest-wired.py) 中从 `# CONFIG` 到 `# CONFIG_END` 中间的部分，**注意自行修改 password 的值**。
 * PC上测试： 运行 `latest-wired.py` 看是否能上网，不能请在该项目中发 issue, 附上相应的截获的包;在linux环境下，如果提示端口占用，运行 `kill -9 $(lsof -i:61440 | awk '{if($2~/[0-9]+/) print $2}')` 以结束占用61440端口的进程。
 * 部分学校协议不同，如果出现登录失败请尝试修改 [```ror_version = False```为```ror_version = True```]。
 * 如果PC上运行成功，则修改 IS_TEST = True 为 IS_TEST = False，将 `latest-wired.py` 放到路由器的 `/usr/bin/` 里，并且改名为 `drcom`, 并且给予执行权限 (`chmod +x /usr/bin/drcom`), 注意：这一步需要按上上步的方法正确配置 `/etc/drcom.conf`。
